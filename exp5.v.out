@@ -1,0 +1,54 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_011F8830 .scope module, "test" "test" 2 18;
+ .timescale 0 0;
+v01251358_0 .var "b0", 0 0;
+v01250E88_0 .var "b1", 0 0;
+v01250FE8_0 .net "d0", 0 0, L_011F41E0; 1 drivers
+v012515C0_0 .net "d1", 0 0, L_011FEE00; 1 drivers
+v01251148_0 .net "d2", 0 0, L_011FEE70; 1 drivers
+v01250F38_0 .net "d3", 0 0, L_012519A0; 1 drivers
+S_011F8258 .scope module, "bcdg" "bcddecoder2to4" 2 22, 2 1, S_011F8830;
+ .timescale 0 0;
+L_011F4100 .functor NOT 1, v01251358_0, C4<0>, C4<0>, C4<0>;
+L_011F4170 .functor NOT 1, v01250E88_0, C4<0>, C4<0>, C4<0>;
+L_011F41E0 .functor AND 1, L_011F4100, L_011F4170, C4<1>, C4<1>;
+L_011FEE00 .functor AND 1, L_011F4100, v01250E88_0, C4<1>, C4<1>;
+L_011FEE70 .functor AND 1, v01251358_0, L_011F4170, C4<1>, C4<1>;
+L_012519A0 .functor AND 1, v01251358_0, v01250E88_0, C4<1>, C4<1>;
+v011F16D0_0 .net "b0", 0 0, v01251358_0; 1 drivers
+v011F1728_0 .net "b1", 0 0, v01250E88_0; 1 drivers
+v011F1780_0 .alias "d0", 0 0, v01250FE8_0;
+v011F17D8_0 .alias "d1", 0 0, v012515C0_0;
+v011F40A8_0 .alias "d2", 0 0, v01251148_0;
+v012513B0_0 .alias "d3", 0 0, v01250F38_0;
+v01251568_0 .net "t0", 0 0, L_011F4100; 1 drivers
+v01251408_0 .net "t1", 0 0, L_011F4170; 1 drivers
+    .scope S_011F8830;
+T_0 ;
+    %vpi_call 2 26 "$dumpfile", "bcd.vcd";
+    %vpi_call 2 27 "$dumpvars", 1'sb0, S_011F8830;
+    %set/v v01251358_0, 0, 1;
+    %set/v v01250E88_0, 0, 1;
+    %delay 40, 0;
+    %set/v v01251358_0, 0, 1;
+    %set/v v01250E88_0, 1, 1;
+    %delay 40, 0;
+    %set/v v01251358_0, 1, 1;
+    %set/v v01250E88_0, 0, 1;
+    %delay 40, 0;
+    %set/v v01251358_0, 1, 1;
+    %set/v v01250E88_0, 1, 1;
+    %delay 40, 0;
+    %vpi_call 2 34 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "exp5.v";

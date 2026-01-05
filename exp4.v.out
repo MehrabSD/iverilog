@@ -1,0 +1,109 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_011483F0 .scope module, "test" "test" 2 17;
+ .timescale 0 0;
+v0117FF48_0 .net "op", 0 0, L_01180638; 1 drivers
+v0117FE98_0 .var "sel1", 0 0;
+v011803C0_0 .var "sel2", 0 0;
+v01180418_0 .var "t1", 0 0;
+v0117FCE0_0 .var "t2", 0 0;
+v0117FD90_0 .var "t3", 0 0;
+v0117FDE8_0 .var "t4", 0 0;
+S_01148478 .scope module, "muxg" "Mux4to1" 2 21, 2 1, S_011483F0;
+ .timescale 0 0;
+L_0114B8F8 .functor AND 1, v01180418_0, L_01141700, L_011417A8, C4<1>;
+L_01141700 .functor NOT 1, v0117FE98_0, C4<0>, C4<0>, C4<0>;
+L_011417A8 .functor NOT 1, v011803C0_0, C4<0>, C4<0>, C4<0>;
+L_01180718 .functor AND 1, v0117FCE0_0, L_01180830, v011803C0_0, C4<1>;
+L_01180830 .functor NOT 1, v0117FE98_0, C4<0>, C4<0>, C4<0>;
+L_01180558 .functor AND 1, v0117FD90_0, v0117FE98_0, L_011807F8, C4<1>;
+L_011807F8 .functor NOT 1, v011803C0_0, C4<0>, C4<0>, C4<0>;
+L_011808A0 .functor AND 1, v0117FDE8_0, v0117FE98_0, v011803C0_0, C4<1>;
+L_01180638 .functor OR 1, L_0114B8F8, L_01180718, L_01180558, L_011808A0;
+v01144328_0 .net *"_s0", 0 0, L_01141700; 1 drivers
+v01144380_0 .net *"_s2", 0 0, L_011417A8; 1 drivers
+v011443D8_0 .net *"_s4", 0 0, L_01180830; 1 drivers
+v011801B0_0 .net *"_s6", 0 0, L_011807F8; 1 drivers
+v011800A8_0 .net "a", 0 0, L_0114B8F8; 1 drivers
+v0117FE40_0 .net "b", 0 0, L_01180718; 1 drivers
+v0117FEF0_0 .net "c", 0 0, L_01180558; 1 drivers
+v0117FD38_0 .net "d", 0 0, L_011808A0; 1 drivers
+v01180208_0 .alias "op", 0 0, v0117FF48_0;
+v01180260_0 .net "sel1", 0 0, v0117FE98_0; 1 drivers
+v01180100_0 .net "sel2", 0 0, v011803C0_0; 1 drivers
+v01180158_0 .net "t1", 0 0, v01180418_0; 1 drivers
+v011802B8_0 .net "t2", 0 0, v0117FCE0_0; 1 drivers
+v01180310_0 .net "t3", 0 0, v0117FD90_0; 1 drivers
+v01180368_0 .net "t4", 0 0, v0117FDE8_0; 1 drivers
+    .scope S_011483F0;
+T_0 ;
+    %vpi_call 2 25 "$dumpfile", "muxout.vcd";
+    %vpi_call 2 26 "$dumpvars", 1'sb0, S_011483F0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 0, 1;
+    %set/v v0117FDE8_0, 0, 1;
+    %set/v v0117FE98_0, 0, 1;
+    %set/v v011803C0_0, 0, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 1, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 0, 1;
+    %set/v v0117FDE8_0, 0, 1;
+    %set/v v0117FE98_0, 0, 1;
+    %set/v v011803C0_0, 0, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 0, 1;
+    %set/v v0117FDE8_0, 0, 1;
+    %set/v v0117FE98_0, 0, 1;
+    %set/v v011803C0_0, 1, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 1, 1;
+    %set/v v0117FD90_0, 0, 1;
+    %set/v v0117FDE8_0, 0, 1;
+    %set/v v0117FE98_0, 0, 1;
+    %set/v v011803C0_0, 1, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 1, 1;
+    %set/v v0117FDE8_0, 0, 1;
+    %set/v v0117FE98_0, 1, 1;
+    %set/v v011803C0_0, 0, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 1, 1;
+    %set/v v0117FDE8_0, 0, 1;
+    %set/v v0117FE98_0, 1, 1;
+    %set/v v011803C0_0, 0, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 0, 1;
+    %set/v v0117FDE8_0, 1, 1;
+    %set/v v0117FE98_0, 1, 1;
+    %set/v v011803C0_0, 1, 1;
+    %delay 20, 0;
+    %set/v v01180418_0, 0, 1;
+    %set/v v0117FCE0_0, 0, 1;
+    %set/v v0117FD90_0, 0, 1;
+    %set/v v0117FDE8_0, 1, 1;
+    %set/v v0117FE98_0, 1, 1;
+    %set/v v011803C0_0, 1, 1;
+    %delay 20, 0;
+    %vpi_call 2 40 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "exp4.v";

@@ -1,0 +1,57 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01187F68 .scope module, "test1" "test1" 2 14;
+ .timescale 0 0;
+v011E1210_0 .var "a", 0 0;
+v011E0DF0_0 .var "b", 0 0;
+v011E0E48_0 .var "cin", 0 0;
+v011E1108_0 .net "cout", 0 0, L_011E19D8; 1 drivers
+v011E1528_0 .net "s", 0 0, L_0118ED50; 1 drivers
+S_01188320 .scope module, "FA" "adder" 2 19, 2 1, S_01187F68;
+ .timescale 0 0;
+L_01183228 .functor XOR 1, v011E1210_0, v011E0DF0_0, C4<0>, C4<0>;
+L_0118ED50 .functor XOR 1, L_01183228, v011E0E48_0, C4<0>, C4<0>;
+L_0118EE30 .functor AND 1, v011E1210_0, v011E0DF0_0, C4<1>, C4<1>;
+L_0118EE68 .functor AND 1, v011E1210_0, v011E0E48_0, C4<1>, C4<1>;
+L_0118ECE0 .functor OR 1, L_0118EE30, L_0118EE68, C4<0>, C4<0>;
+L_0118EF78 .functor AND 1, v011E0DF0_0, v011E0E48_0, C4<1>, C4<1>;
+L_011E19D8 .functor OR 1, L_0118ECE0, L_0118EF78, C4<0>, C4<0>;
+v011C3290_0 .net *"_s0", 0 0, L_01183228; 1 drivers
+v011C3818_0 .net *"_s10", 0 0, L_0118EF78; 1 drivers
+v01183120_0 .net *"_s4", 0 0, L_0118EE30; 1 drivers
+v01183178_0 .net *"_s6", 0 0, L_0118EE68; 1 drivers
+v011831D0_0 .net *"_s8", 0 0, L_0118ECE0; 1 drivers
+v01183DA0_0 .net "a", 0 0, v011E1210_0; 1 drivers
+v01183DF8_0 .net "b", 0 0, v011E0DF0_0; 1 drivers
+v01183E50_0 .net "cin", 0 0, v011E0E48_0; 1 drivers
+v01183EA8_0 .alias "cout", 0 0, v011E1108_0;
+v0118EC88_0 .alias "s", 0 0, v011E1528_0;
+    .scope S_01187F68;
+T_0 ;
+    %vpi_call 2 23 "$dumpfile", "FA1.vcd";
+    %vpi_call 2 24 "$dumpvars", 1'sb0, S_01187F68;
+    %set/v v011E1210_0, 1, 1;
+    %set/v v011E0DF0_0, 1, 1;
+    %set/v v011E0E48_0, 0, 1;
+    %delay 5, 0;
+    %set/v v011E1210_0, 1, 1;
+    %set/v v011E0DF0_0, 1, 1;
+    %set/v v011E0E48_0, 1, 1;
+    %delay 5, 0;
+    %set/v v011E1210_0, 0, 1;
+    %set/v v011E0DF0_0, 1, 1;
+    %set/v v011E0E48_0, 0, 1;
+    %delay 5, 0;
+    %delay 10, 0;
+    %vpi_call 2 30 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "exp12.v";

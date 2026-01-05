@@ -1,0 +1,50 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_011D3270 .scope module, "gates_tb" "gates_tb" 2 9;
+ .timescale 0 0;
+v0119E9A8_0 .var "a", 0 0;
+v0119EA00_0 .var "b", 0 0;
+RS_011D3564 .resolv tri, L_0119EAB0, L_0119EBE8, L_0119ECB0, C4<zzz>;
+v0119EA58_0 .net8 "y", 2 0, RS_011D3564; 3 drivers
+S_01193F88 .scope module, "aon" "gates" 2 14, 2 1, S_011D3270;
+ .timescale 0 0;
+L_0119EB08 .functor AND 1, v0119E9A8_0, v0119EA00_0, C4<1>, C4<1>;
+L_0119EC40 .functor OR 1, v0119E9A8_0, v0119EA00_0, C4<0>, C4<0>;
+L_011917C0 .functor NOT 1, v0119E9A8_0, C4<0>, C4<0>, C4<0>;
+v01194010_0 .net *"_s10", 0 0, L_011917C0; 1 drivers
+v01194068_0 .net *"_s2", 0 0, L_0119EB08; 1 drivers
+v011916B8_0 .net *"_s6", 0 0, L_0119EC40; 1 drivers
+v01191710_0 .net "a", 0 0, v0119E9A8_0; 1 drivers
+v01191768_0 .net "b", 0 0, v0119EA00_0; 1 drivers
+v0119E950_0 .alias "y", 2 0, v0119EA58_0;
+L_0119EAB0 .part/pv L_0119EB08, 2, 1, 3;
+L_0119EBE8 .part/pv L_0119EC40, 1, 1, 3;
+L_0119ECB0 .part/pv L_011917C0, 0, 1, 3;
+    .scope S_011D3270;
+T_0 ;
+    %vpi_call 2 18 "$dumpfile", "gates_test.vcd";
+    %vpi_call 2 19 "$dumpvars", 1'sb0, S_011D3270;
+    %set/v v0119E9A8_0, 0, 1;
+    %set/v v0119EA00_0, 0, 1;
+    %delay 50, 0;
+    %set/v v0119E9A8_0, 0, 1;
+    %set/v v0119EA00_0, 1, 1;
+    %delay 50, 0;
+    %set/v v0119E9A8_0, 1, 1;
+    %set/v v0119EA00_0, 0, 1;
+    %delay 50, 0;
+    %set/v v0119E9A8_0, 1, 1;
+    %set/v v0119EA00_0, 1, 1;
+    %delay 50, 0;
+    %vpi_call 2 26 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "exp11.v";

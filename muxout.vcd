@@ -1,0 +1,91 @@
+$date
+	Fri Jan 02 04:03:31 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module test $end
+$var wire 1 ! op $end
+$var reg 1 " sel1 $end
+$var reg 1 # sel2 $end
+$var reg 1 $ t1 $end
+$var reg 1 % t2 $end
+$var reg 1 & t3 $end
+$var reg 1 ' t4 $end
+$scope module muxg $end
+$var wire 1 ( a $end
+$var wire 1 ) b $end
+$var wire 1 * c $end
+$var wire 1 + d $end
+$var wire 1 ! op $end
+$var wire 1 , sel1 $end
+$var wire 1 - sel2 $end
+$var wire 1 . t1 $end
+$var wire 1 / t2 $end
+$var wire 1 0 t3 $end
+$var wire 1 1 t4 $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+01
+00
+0/
+0.
+0-
+0,
+0+
+0*
+0)
+0(
+0'
+0&
+0%
+0$
+0#
+0"
+0!
+$end
+#20
+1!
+1(
+1$
+1.
+#40
+0!
+0(
+1#
+1-
+0$
+0.
+#60
+1!
+1)
+1%
+1/
+#80
+1*
+1!
+0)
+0#
+0-
+1"
+1,
+1&
+10
+0%
+0/
+#120
+1+
+0*
+1#
+1-
+1'
+11
+0&
+00
+#160

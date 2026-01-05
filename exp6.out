@@ -1,0 +1,70 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01208B70 .scope module, "test" "test" 2 25;
+ .timescale 0 0;
+v012099E8_0 .net "b0", 0 0, L_0120E978; 1 drivers
+v01209D00_0 .net "b1", 0 0, L_0120E940; 1 drivers
+v01209CA8_0 .var "d0", 0 0;
+v01209AF0_0 .var "d1", 0 0;
+v01209B48_0 .var "d2", 0 0;
+v01209BA0_0 .var "d3", 0 0;
+S_01208F28 .scope module, "encg" "encoder4to2" 2 29, 2 1, S_01208B70;
+ .timescale 0 0;
+L_01209488 .functor NOT 1, v01209CA8_0, C4<0>, C4<0>, C4<0>;
+L_012094F8 .functor NOT 1, v01209AF0_0, C4<0>, C4<0>, C4<0>;
+L_01204BC8 .functor NOT 1, v01209B48_0, C4<0>, C4<0>, C4<0>;
+L_01204C38 .functor NOT 1, v01209BA0_0, C4<0>, C4<0>, C4<0>;
+L_01204CA8 .functor AND 1, L_01209488, L_012094F8, v01209B48_0, L_01204C38;
+L_01201708 .functor AND 1, L_01209488, L_012094F8, L_01204BC8, v01209BA0_0;
+L_0120E828 .functor AND 1, L_01209488, v01209AF0_0, L_01204BC8, L_01204C38;
+L_0120E978 .functor OR 1, L_0120E828, L_01201708, C4<0>, C4<0>;
+L_0120E940 .functor OR 1, L_01204CA8, L_01201708, C4<0>, C4<0>;
+v01209EB8_0 .alias "b0", 0 0, v012099E8_0;
+v01209E08_0 .alias "b1", 0 0, v01209D00_0;
+v01209F10_0 .net "d0", 0 0, v01209CA8_0; 1 drivers
+v0120A070_0 .net "d1", 0 0, v01209AF0_0; 1 drivers
+v01209F68_0 .net "d2", 0 0, v01209B48_0; 1 drivers
+v01209FC0_0 .net "d3", 0 0, v01209BA0_0; 1 drivers
+v01209A40_0 .net "t0", 0 0, L_01209488; 1 drivers
+v01209D58_0 .net "t1", 0 0, L_012094F8; 1 drivers
+v01209A98_0 .net "t2", 0 0, L_01204BC8; 1 drivers
+v01209DB0_0 .net "t3", 0 0, L_01204C38; 1 drivers
+v0120A018_0 .net "t4", 0 0, L_01204CA8; 1 drivers
+v0120A0C8_0 .net "t5", 0 0, L_01201708; 1 drivers
+v01209990_0 .net "t6", 0 0, L_0120E828; 1 drivers
+    .scope S_01208B70;
+T_0 ;
+    %vpi_call 2 33 "$dumpfile", "enc4to2.vcd";
+    %vpi_call 2 34 "$dumpvars", 1'sb0, S_01208B70;
+    %set/v v01209CA8_0, 1, 1;
+    %set/v v01209AF0_0, 0, 1;
+    %set/v v01209B48_0, 0, 1;
+    %set/v v01209BA0_0, 0, 1;
+    %delay 40, 0;
+    %set/v v01209CA8_0, 0, 1;
+    %set/v v01209AF0_0, 1, 1;
+    %set/v v01209B48_0, 0, 1;
+    %set/v v01209BA0_0, 0, 1;
+    %delay 40, 0;
+    %set/v v01209CA8_0, 0, 1;
+    %set/v v01209AF0_0, 0, 1;
+    %set/v v01209B48_0, 1, 1;
+    %set/v v01209BA0_0, 0, 1;
+    %delay 40, 0;
+    %set/v v01209CA8_0, 0, 1;
+    %set/v v01209AF0_0, 0, 1;
+    %set/v v01209B48_0, 0, 1;
+    %set/v v01209BA0_0, 1, 1;
+    %delay 40, 0;
+    %vpi_call 2 41 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "exp6.v";
